@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.repository import users as users_repository
 from app.schemas import UserResponse

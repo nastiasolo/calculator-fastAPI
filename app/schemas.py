@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
 
 from app.enum import CurrencyEnum
@@ -58,3 +59,15 @@ class WalletResponse(BaseModel):
     name: str
     balance: Decimal
     currency: CurrencyEnum
+
+class OperationResponse(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: int
+    wallet_id: int
+    type: str
+    amount: Decimal
+    currency: CurrencyEnum
+    category: str | None
+    subcategory: str | None
+    created_at: datetime
